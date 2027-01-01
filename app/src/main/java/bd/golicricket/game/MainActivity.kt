@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 
 private val Gold = Color(0xFFFFD34E)
 private val Lime = Color(0xFFB8F000)
@@ -49,7 +50,9 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun GoliHome() {
+    val context = LocalContext.current
     var page by remember { mutableStateOf("HOME") }
+    val profile = remember { mutableStateOf(ProfileProgress.load(context)) }
     MaterialTheme(colorScheme = darkColorScheme(primary = Gold, background = Deep)) {
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF47B7E8), Color(0xFFFFD28B), Color(0xFF8B4D29), Color(0xFF183A2C))))) {
             AnimatedStreetMatch()
@@ -78,10 +81,11 @@ private fun GoliHome() {
                             Icon(Icons.Default.Person, null, tint = Color(0xFFB5E9F7), modifier = Modifier.size(24.dp))
                             Spacer(Modifier.width(4.dp))
                             Column {
-                                Text("LVL 7", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
-                                Box(Modifier.width(48.dp).height(5.dp).clip(CircleShape).background(Color.DarkGray)) {
-                                    Box(Modifier.fillMaxWidth(0.62f).fillMaxHeight().clip(CircleShape).background(Lime))
+                                Text("LVL ${profile.value.level}", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                                Box(Modifier.width(62.dp).height(6.dp).clip(CircleShape).background(Color.DarkGray)) {
+                                    Box(Modifier.fillMaxWidth(profile.value.progressFraction).fillMaxHeight().clip(CircleShape).background(Lime))
                                 }
+                                Text("${profile.value.xpInLevel}/${ProfileProgress.XP_PER_LEVEL} XP", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
