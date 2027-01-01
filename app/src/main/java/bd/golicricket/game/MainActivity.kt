@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -134,7 +136,26 @@ private fun HudIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, onCli
 
 @Composable
 private fun GameButton(label: String, color: Color, textColor: Color, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().height(57.dp), shape = RoundedCornerShape(22.dp), colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = textColor), elevation = ButtonDefaults.buttonElevation(defaultElevation = 7.dp, pressedElevation = 2.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
-        Text(label, fontSize = 18.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, letterSpacing = 0.4.sp)
+    Box(
+        modifier = Modifier.fillMaxWidth().height(62.dp)
+            .shadow(9.dp, RoundedCornerShape(50), clip = false)
+            .clip(RoundedCornerShape(50))
+            .background(Brush.verticalGradient(listOf(color.copy(alpha = 0.72f), color, color.copy(alpha = 0.82f))))
+            .border(2.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(50))
+            .padding(4.dp)
+            .clip(RoundedCornerShape(50))
+            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), Color.Transparent, Color.Black.copy(alpha = 0.12f))))
+    ) {
+        Box(Modifier.align(Alignment.TopCenter).padding(top = 3.dp).fillMaxWidth(0.72f).height(9.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)))
+        Surface(
+            onClick = onClick,
+            modifier = Modifier.fillMaxSize(),
+            shape = RoundedCornerShape(50),
+            color = Color.Transparent
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(label, fontSize = 18.sp, fontWeight = FontWeight.Black, color = textColor, textAlign = TextAlign.Center, letterSpacing = 0.4.sp)
+            }
+        }
     }
 }
