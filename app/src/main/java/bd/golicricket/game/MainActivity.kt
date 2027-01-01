@@ -3,6 +3,7 @@ package bd.golicricket.game
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -12,12 +13,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,6 +52,7 @@ private fun GoliHome() {
     var page by remember { mutableStateOf("HOME") }
     MaterialTheme(colorScheme = darkColorScheme(primary = Gold, background = Deep)) {
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF47B7E8), Color(0xFFFFD28B), Color(0xFF8B4D29), Color(0xFF183A2C))))) {
+            AnimatedStreetMatch()
             // Stylized colourful Bangladeshi para lane backdrop
             Row(Modifier.fillMaxWidth().fillMaxHeight(0.68f), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column(Modifier.fillMaxHeight().fillMaxWidth(0.22f), verticalArrangement = Arrangement.SpaceEvenly) {
@@ -109,6 +118,35 @@ private fun GoliHome() {
     }
 }
 
+@Composable
+private fun AnimatedStreetMatch() {
+    val transition = rememberInfiniteTransition(label = "street-match")
+    val ballT by transition.animateFloat(initialValue = 0f, targetValue = 1f, animationSpec = infiniteRepeatable(tween(1500), RepeatMode.Restart), label = "ball-flight")
+    val swing by transition.animateFloat(initialValue = -0.12f, targetValue = 0.12f, animationSpec = infiniteRepeatable(tween(420), RepeatMode.Reverse), label = "bat-swing")
+    Canvas(Modifier.fillMaxSize()) {
+        val w = size.width; val h = size.height
+        drawRect(Color(0xFF9B6946), Offset(0f, h * 0.69f), Size(w, h * 0.31f))
+        val road = Path().apply { moveTo(w*0.27f,h*0.69f); lineTo(w*0.73f,h*0.69f); lineTo(w,h); lineTo(0f,h); close() }
+        drawPath(road, Color(0xFFB8875D))
+        drawRect(Color(0xFFB65D43), Offset(0f,h*0.22f), Size(w*0.20f,h*0.48f))
+        drawRect(Color(0xFF28796C), Offset(w*0.80f,h*0.18f), Size(w*0.20f,h*0.52f))
+        for(i in 0..2){ drawRect(Color(0xFF174A50),Offset(w*0.035f,h*(0.29f+i*0.11f)),Size(w*0.065f,h*0.055f)); drawRect(Color(0xFF164650),Offset(w*0.89f,h*(0.26f+i*0.12f)),Size(w*0.065f,h*0.055f)) }
+        drawLine(Color(0xFF4D4034),Offset(w*0.18f,h*0.34f),Offset(w*0.82f,h*0.31f),3f)
+        drawRect(Color(0xFF2C9BD0),Offset(w*0.36f,h*0.32f),Size(w*0.07f,h*0.055f)); drawRect(Color(0xFFE7E0C8),Offset(w*0.49f,h*0.32f),Size(w*0.07f,h*0.055f)); drawRect(Color(0xFFDA5942),Offset(w*0.62f,h*0.32f),Size(w*0.07f,h*0.055f))
+        val bx=w*0.43f; val by=h*0.69f
+        drawCircle(Color(0xFFB97848),17f,Offset(bx,by-88f)); drawRect(Color(0xFF1B9B53),Offset(bx-21f,by-72f),Size(43f,53f))
+        drawRect(Color(0xFF202C42),Offset(bx-19f,by-20f),Size(17f,34f)); drawRect(Color(0xFF202C42),Offset(bx+3f,by-20f),Size(17f,34f))
+        drawLine(Color(0xFFB97848),Offset(bx+15f,by-62f),Offset(bx+42f,by-83f),10f)
+        val end=Offset(bx+42f+48f*kotlin.math.cos(swing),by-83f-48f*kotlin.math.sin(swing))
+        drawLine(Color(0xFF70401F),Offset(bx+42f,by-83f),end,14f); drawLine(Color(0xFFE6A64B),Offset(bx+42f,by-83f),end,9f)
+        val px=w*0.65f; drawCircle(Color(0xFF9C603D),13f,Offset(px,by-48f)); drawRect(Color(0xFFE34D35),Offset(px-15f,by-34f),Size(30f,39f))
+        drawLine(Color(0xFF9C603D),Offset(px-10f,by-25f),Offset(px-31f,by-2f),7f); drawLine(Color(0xFF9C603D),Offset(px+10f,by-25f),Offset(px+27f,by-52f),7f)
+        drawLine(Color(0xFF26344A),Offset(px-7f,by+5f),Offset(px-15f,by+34f),8f); drawLine(Color(0xFF26344A),Offset(px+7f,by+5f),Offset(px+17f,by+34f),8f)
+        val ballX=w*(0.28f+ballT*0.35f); val ballY=h*(0.61f-kotlin.math.sin(ballT*Math.PI).toFloat()*0.055f)
+        drawCircle(Color(0xFFB9E32B),10f,Offset(ballX,ballY)); drawCircle(Color.White,6f,Offset(ballX-1f,ballY-1f)); drawCircle(Color(0xFFDA392B),3f,Offset(ballX+3f,ballY+2f))
+        val stumpX=w*0.76f; for(i in 0..2) drawLine(Color(0xFFE9D6A4),Offset(stumpX+i*9f,by+3f),Offset(stumpX+i*9f,by+42f),5f)
+    }
+}
 @Composable
 private fun AlleyBuilding(color: Color) {
     Column(Modifier.fillMaxWidth().padding(3.dp).clip(RoundedCornerShape(5.dp)).background(color).padding(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
