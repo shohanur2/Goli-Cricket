@@ -22,15 +22,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private val Gold = Color(0xFFFFD34E)
-private val Green = Color(0xFF39C900)
-private val Orange = Color(0xFFFF7800)
-private val Navy = Color(0xFF07518C)
+private val Lime = Color(0xFFB8F000)
+private val Deep = Color(0xFF12392D)
+private val Green = Color(0xFF22B900)
+private val Orange = Color(0xFFFF7900)
+private val Blue = Color(0xFF07538E)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
-        window.navigationBarColor = android.graphics.Color.rgb(20, 37, 28)
+        window.navigationBarColor = android.graphics.Color.rgb(18, 42, 32)
         setContent { GoliHome() }
     }
 }
@@ -38,61 +40,101 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun GoliHome() {
     var page by remember { mutableStateOf("HOME") }
-    MaterialTheme(colorScheme = darkColorScheme(primary = Gold, background = Color(0xFF143B2C))) {
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF55BCEB), Color(0xFFFFD18A), Color(0xFF6A3B1F))))) {
-            // Colourful para-inspired illustrated backdrop
+    MaterialTheme(colorScheme = darkColorScheme(primary = Gold, background = Deep)) {
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF47B7E8), Color(0xFFFFD28B), Color(0xFF8B4D29), Color(0xFF183A2C))))) {
+            // Stylized colourful Bangladeshi para lane backdrop
+            Row(Modifier.fillMaxWidth().fillMaxHeight(0.68f), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(Modifier.fillMaxHeight().fillMaxWidth(0.22f), verticalArrangement = Arrangement.SpaceEvenly) {
+                    AlleyBuilding(Color(0xFFB85B39)); AlleyBuilding(Color(0xFF2F786A)); AlleyBuilding(Color(0xFFC77A37))
+                }
+                Column(Modifier.fillMaxHeight().fillMaxWidth(), verticalArrangement = Arrangement.SpaceEvenly) {
+                    AlleyBuilding(Color(0xFFCB714A)); AlleyBuilding(Color(0xFF3B8274)); AlleyBuilding(Color(0xFFB65C3E))
+                }
+            }
             Column(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxWidth().weight(1f).background(Brush.verticalGradient(listOf(Color(0xFF48B9EC), Color(0xFFFFD18A), Color(0xFF8A4C25))))) {
-                    Row(Modifier.fillMaxWidth().padding(top = 18.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 14.dp).clip(RoundedCornerShape(30.dp)).background(Color(0xDD172C28)).padding(horizontal = 12.dp, vertical = 7.dp)) {
-                            Text("🪙", fontSize = 22.sp); Spacer(Modifier.width(5.dp)); Text("12,450", color = Color.White, fontWeight = FontWeight.Black, fontSize = 18.sp)
-                            Spacer(Modifier.width(8.dp)); Box(Modifier.size(29.dp).clip(CircleShape).background(Green), contentAlignment = Alignment.Center) { Text("+", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Black) }
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(end = 12.dp)) {
-                            RoundIcon(Icons.Default.Settings) { page = "SETTINGS" }
-                            RoundIcon(Icons.Default.Person) { page = "PROFILE" }
-                        }
+                // Top HUD: coins, level/profile, settings and inbox
+                Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clip(RoundedCornerShape(30.dp)).background(Color(0xE8172928)).padding(start = 8.dp, end = 5.dp, top = 5.dp, bottom = 5.dp)) {
+                        Text("🪙", fontSize = 22.sp)
+                        Text("12,450", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Black)
+                        Spacer(Modifier.width(6.dp))
+                        HudCircle("+", Green) { page = "COINS" }
                     }
-                    Column(Modifier.align(Alignment.Center).padding(horizontal = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("🏘️  🪁  🏏", fontSize = 36.sp)
-                        Text("GOLI", fontSize = 64.sp, fontWeight = FontWeight.Black, color = Color(0xFFB9F500), letterSpacing = 2.sp)
-                        Text("CRICKET", fontSize = 43.sp, fontWeight = FontWeight.Black, color = Color.White, letterSpacing = 1.sp)
-                        Text("বাংলার গলির ক্রিকেট", fontSize = 19.sp, color = Color.White, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.height(12.dp))
-                        Text("🏏", fontSize = 86.sp)
-                        Text("MADE IN BANGLADESH 🇧🇩", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 1.2.sp)
-                    }
-                    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        GameButton("▶  PLAY MATCH", Green, Color.White) { page = "PLAY MATCH" }
-                        Spacer(Modifier.height(9.dp))
-                        GameButton("🏏  QUICK 3 OVER", Orange, Color.White) { page = "QUICK 3 OVER" }
-                        Spacer(Modifier.height(9.dp))
-                        GameButton("🏆  PARA TOURNAMENT", Color(0xFF00A875), Color.White) { page = "PARA TOURNAMENT" }
-                        Spacer(Modifier.height(9.dp))
-                        GameButton("⚙  SETTINGS", Navy, Color.White) { page = "SETTINGS" }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        HudIcon(Icons.Default.Settings) { page = "SETTINGS" }
+                        HudIcon(Icons.Default.Mail) { page = "MESSAGES" }
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clip(RoundedCornerShape(22.dp)).background(Color(0xE8172928)).padding(horizontal = 8.dp, vertical = 5.dp)) {
+                            Icon(Icons.Default.Person, null, tint = Color(0xFFB5E9F7), modifier = Modifier.size(24.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Column {
+                                Text("LVL 7", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                                Box(Modifier.width(48.dp).height(5.dp).clip(CircleShape).background(Color.DarkGray)) {
+                                    Box(Modifier.fillMaxWidth(0.62f).fillMaxHeight().clip(CircleShape).background(Lime))
+                                }
+                            }
+                        }
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(30.dp).background(Color(0xFF17251E)), contentAlignment = Alignment.Center) {
-                    Text("v0.1.1  •  TAP TO PLAY  •  MADE IN BANGLADESH", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                // Game title and para atmosphere
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 12.dp)) {
+                        Text("🔴 ঢাকার গলি", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
+                        Text("GOLI", color = Lime, fontSize = 64.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+                        Text("CRICKET", color = Color.White, fontSize = 43.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+                        Text("🏏", fontSize = 76.sp)
+                        Text("বাংলার গলির ক্রিকেট", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                        Text("MADE IN BANGLADESH 🇧🇩", color = Gold, fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+                    }
+                }
+                // Bottom game menu buttons, matching the reference order and chunky style
+                Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    GameButton("▶  PLAY MATCH", Green, Color.White) { page = "PLAY MATCH" }
+                    Spacer(Modifier.height(8.dp))
+                    GameButton("🏏  QUICK 3 OVER", Orange, Color.White) { page = "QUICK 3 OVER" }
+                    Spacer(Modifier.height(8.dp))
+                    GameButton("🏆  PARA TOURNAMENT", Color(0xFF00A878), Color.White) { page = "PARA TOURNAMENT" }
+                    Spacer(Modifier.height(8.dp))
+                    GameButton("⚙  SETTINGS", Blue, Color.White) { page = "SETTINGS" }
+                }
+                Box(Modifier.fillMaxWidth().height(24.dp).background(Color(0xE8172928)), contentAlignment = Alignment.Center) {
+                    Text("v1.0.0  •  TAP TO PLAY  •  MADE IN BANGLADESH", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.7.sp)
                 }
             }
             if (page != "HOME") {
-                AlertDialog(onDismissRequest = { page = "HOME" }, title = { Text(page) }, text = { Text("This screen is coming in the next development step.") }, confirmButton = { TextButton(onClick = { page = "HOME" }) { Text("OK") } })
+                AlertDialog(onDismissRequest = { page = "HOME" }, title = { Text(page) }, text = { Text("This menu will be developed in the next game milestone.") }, confirmButton = { TextButton(onClick = { page = "HOME" }) { Text("OK") } })
             }
         }
     }
 }
 
 @Composable
-private fun RoundIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.size(42.dp).clip(CircleShape).background(Color(0xDD173D50))) {
-        Icon(icon, null, tint = Color.White)
+private fun AlleyBuilding(color: Color) {
+    Column(Modifier.fillMaxWidth().padding(3.dp).clip(RoundedCornerShape(5.dp)).background(color).padding(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        repeat(2) {
+            Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
+                repeat(2) { Box(Modifier.weight(1f).padding(2.dp).height(19.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF164B51))) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HudCircle(label: String, color: Color, onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.size(30.dp).clip(CircleShape).background(color)) {
+        Text(label, color = Color.White, fontWeight = FontWeight.Black, fontSize = 22.sp)
+    }
+}
+
+@Composable
+private fun HudIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    Box(Modifier.size(39.dp).clip(CircleShape).background(Color(0xE8172928)), contentAlignment = Alignment.Center) {
+        IconButton(onClick = onClick, modifier = Modifier.fillMaxSize()) { Icon(icon, null, tint = Color.White) }
     }
 }
 
 @Composable
 private fun GameButton(label: String, color: Color, textColor: Color, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().height(57.dp), shape = RoundedCornerShape(22.dp), colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = textColor), elevation = ButtonDefaults.buttonElevation(defaultElevation = 5.dp, pressedElevation = 1.dp), contentPadding = PaddingValues(8.dp)) {
-        Text(label, fontSize = 19.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, letterSpacing = 0.5.sp)
+    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().height(57.dp), shape = RoundedCornerShape(22.dp), colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = textColor), elevation = ButtonDefaults.buttonElevation(defaultElevation = 7.dp, pressedElevation = 2.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
+        Text(label, fontSize = 18.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, letterSpacing = 0.4.sp)
     }
 }
